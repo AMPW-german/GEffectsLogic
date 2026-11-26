@@ -14,7 +14,9 @@
 // You should have received a copy of the GNU General Public License
 // along with this program.  If not, see <http://www.gnu.org/licenses/>.
 
+using System.Globalization;
 using System.Runtime.CompilerServices;
+using System.Text;
 using GEffectsLogic.Logging;
 
 namespace GEffectsLogic;
@@ -240,6 +242,47 @@ public partial class PhysiologicalModel
     public double PainLevel => painLevel;
 
     #endregion
+
+    internal void AppendDiagnosticState(StringBuilder builder)
+    {
+        Append(nameof(bloodHead), bloodHead);
+        Append(nameof(bloodCore), bloodCore);
+        Append(nameof(bloodLower), bloodLower);
+        Append(nameof(bloodO2Head), bloodO2Head);
+        Append(nameof(bloodO2Core), bloodO2Core);
+        Append(nameof(bloodO2Lower), bloodO2Lower);
+        Append(nameof(heartRateMultiplier), heartRateMultiplier);
+        Append(nameof(strainingLevel), strainingLevel);
+        Append(nameof(strainingFatigue), strainingFatigue);
+        Append(nameof(gSuitFatigue), gSuitFatigue);
+        Append(nameof(hrFatigue), hrFatigue);
+        Append(nameof(fatigueHeartRateFloor), fatigueHeartRateFloor);
+        Append(nameof(perfusionLevel), perfusionLevel);
+        Append(nameof(respiratoryFatigue), respiratoryFatigue);
+        Append(nameof(gxEffectiveTolerance), gxEffectiveTolerance);
+        Append(nameof(gyEffectiveTolerance), gyEffectiveTolerance);
+        Append(nameof(suddenLoCAccumulator), suddenLoCAccumulator);
+        builder.Append(nameof(inSuddenLoC)).Append('=').AppendLine(inSuddenLoC.ToString());
+        Append(nameof(gyNeckFatigue), gyNeckFatigue);
+        Append(nameof(gyNeckFatigueDeathAccumulatedTime), gyNeckFatigueDeathAccumulatedTime);
+        builder.Append(nameof(isDead)).Append('=').AppendLine(isDead.ToString());
+        Append(nameof(lungCompressionLevel), lungCompressionLevel);
+        Append(nameof(oxygenExchangeReduction), oxygenExchangeReduction);
+        Append(nameof(arterialOxygenation), arterialOxygenation);
+        Append(nameof(painLevel), painLevel);
+        Append(nameof(consciousnessLevel), consciousnessLevel);
+        Append(nameof(cerebralPressureImpairment), cerebralPressureImpairment);
+        Append(nameof(visualGrayscaleLevel), visualGrayscaleLevel);
+        Append(nameof(visualTunnelVisionLevel), visualTunnelVisionLevel);
+        Append(nameof(visualRedoutLevel), visualRedoutLevel);
+        Append(nameof(visualLoCLevel), visualLoCLevel);
+        Append(nameof(visualBlurLevel), visualBlurLevel);
+        Append(nameof(visualFilmGrainLevel), visualFilmGrainLevel);
+        builder.Append(nameof(isUnconscious)).Append('=').AppendLine(isUnconscious.ToString());
+
+        void Append(string name, double value) =>
+            builder.Append(name).Append('=').AppendLine(value.ToString("R", CultureInfo.InvariantCulture));
+    }
 
     /// <summary>Reset all state to resting equilibrium.</summary>
     [MethodImpl(AggressiveOptimization)]

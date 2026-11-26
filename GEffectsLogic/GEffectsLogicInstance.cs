@@ -15,6 +15,7 @@
 // along with this program.  If not, see <http://www.gnu.org/licenses/>.
 
 using System.Runtime.CompilerServices;
+using System.Text;
 using GEffectsLogic.Logging;
 #if PERFDEBUG
 using System.Diagnostics;
@@ -78,6 +79,30 @@ public class GEffectsLogicInstance
         if (ReferenceEquals(Settings, settings)) return;
         Settings = settings;
         InvalidateStabilization();
+    }
+
+    public string CreateDiagnosticDump()
+    {
+        var builder = new StringBuilder();
+        builder.AppendLine("Instance");
+        Append(nameof(Time), Time);
+        Append(nameof(LastGx), LastGx);
+        Append(nameof(LastGy), LastGy);
+        Append(nameof(LastGz), LastGz);
+        builder.Append("IsStable=").AppendLine(IsStable.ToString());
+        builder.Append("StableRecorded=").AppendLine(stableRecorded.ToString());
+        Append(nameof(stabilizationTime), stabilizationTime);
+        Append(nameof(stabilizedGx), stabilizedGx);
+        Append(nameof(stabilizedGy), stabilizedGy);
+        Append(nameof(stabilizedGz), stabilizedGz);
+        builder.AppendLine("Settings");
+        Settings.AppendDiagnosticValues(builder);
+        builder.AppendLine("PhysiologicalState");
+        PhysModel.AppendDiagnosticState(builder);
+        return builder.ToString();
+
+        void Append(string name, double value) =>
+            builder.Append(name).Append('=').AppendLine(value.ToString("R", System.Globalization.CultureInfo.InvariantCulture));
     }
 
     [MethodImpl(AggressiveOptimization)]
