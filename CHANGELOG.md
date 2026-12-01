@@ -1,3 +1,13 @@
+## v3.0.1
+
+### Bug Fixes
+
+- Prevent crashes in a few edge cases (#26) ([`9164b79`](https://github.com/AMPW-german/GEffectsLogic/commit/9164b796f3868c249a5a8d8815a8c4ae680727b1))
+
+### Miscellaneous
+
+- V3.0.1 ([`d57c17c`](https://github.com/AMPW-german/GEffectsLogic/commit/d57c17c3ff7b509fcb2bde89e234396a33e37eb6))
+
 ## v3.0.0
 
 ### Breaking Changes
